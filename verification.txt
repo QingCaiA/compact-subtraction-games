@@ -1,0 +1,318 @@
+Counter | clean source build, LEAN_PATH=<build> | 2026-12-12T14:56:53.047Z
+Node v26.14.0 on win32 x64
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+74c26cb62573d5ae274438aa7d09798aa62e8491a0aaaa2c053a2c38173e4cc4  PureGame/Basic.lean
+754b5c8c335cdd07c9723ab8a8e76a5ea65bcc4b79de44b1718eb2c50e38d5f7  Counter/Digits.lean
+38900aeaabad5b8fc96a8178a82ac4f160172f3100c8190a6e4fc2bc4f581a26  Counter/Game.lean
+3492b8c81a35f14be29bf3cff11011523e3a022e68aeae2183cd4ad794782a12  Counter/Layout.lean
+91a1b5227d4281c2db9f6dd39097ec3abf3d16266ccf81c7d612cd875c7876e4  Counter/Rules.lean
+3bdea6e2e17b78e98772a0c6e05cf9bbeb778fa3fe5c37bf67ba47d19a2c5c87  Counter/Period.lean
+30268204b8695ed1e9b356e1e2947656a1387d7670e4a0656280efa3eac82fd9  Counter/Growth.lean
+d88208b4b1541e46dd1e5ea84e11190bc42f2fbb6f04c272fdaa28d0080f6b26  Counter/Bounds.lean
+a2e73a1acba692da349ed2ee2f3fedc653442e9a854eb1d36257088238c3edc0  Counter/Mex.lean
+ba2b905a5fe78dde9b27b5fd0cae5dd821cc37121c1da98ccbbcf49343aafbb9  Counter/SG.lean
+0fe6e060441c69c9c6ab8927891d49e6fb45d55bc9200987145fc25eef3a293c  Counter/Data.lean
+ee11c32cdc2103734a0abef99a05357879f5c1eba5ba39c9ce3d4ec891ef4647  Counter/Prefix.lean
+bd9d7eb75fc4521390211337167b404cda9d98ae5fef5c31ce4937cf8f6dc767  Counter/Inverse.lean
+2aca7562be1197d114746dd141ea9befb034b3b1dcd024a5b5c37df0b2c9d050  Counter/Extension.lean
+4c9e2bd3678c64940515c3575644bb2f906315255cff170680a66e77012599ed  Audit.lean
+e95800f2b0e2db3a72b6448059cdbb7e530d9fec882c0f099b41bb7f09df62b8  verify.mjs
+$ lean --version
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+exit 0
+$ lean -j1 -DwarningAsError=true -o PureGame/Basic.olean PureGame/Basic.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o Counter/Digits.olean Counter/Digits.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o Counter/Game.olean Counter/Game.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o Counter/Layout.olean Counter/Layout.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o Counter/Rules.olean Counter/Rules.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o Counter/Period.olean Counter/Period.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o Counter/Growth.olean Counter/Growth.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o Counter/Bounds.olean Counter/Bounds.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o Counter/Mex.olean Counter/Mex.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o Counter/SG.olean Counter/SG.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o Counter/Data.olean Counter/Data.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o Counter/Prefix.olean Counter/Prefix.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o Counter/Inverse.olean Counter/Inverse.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o Counter/Extension.olean Counter/Extension.lean
+exit 0
+$ lean -j1 -DwarningAsError=true Audit.lean
+PureGame.unique {S : Nat → Prop} {g h : Nat → Nat} (hs : PureGame.Positive S) (hg : PureGame.IsSG S g)
+  (hh : PureGame.IsSG S h) : g = h
+'PureGame.unique' depends on axioms: [propext, Quot.sound]
+Counter.pulse_spec (n t : Nat) : Counter.pulse n t = true ↔ n ∣ t
+'Counter.pulse_spec' depends on axioms: [propext]
+Counter.pulse_eq (n t : Nat) : Counter.pulse n t = !Counter.lag (Counter.rest n) 1 t
+'Counter.pulse_eq' depends on axioms: [propext]
+Counter.rest_eq {n : Nat} (hn : 2 ≤ n) (t : Nat) : Counter.rest n t = !Counter.lag (Counter.pulse n) (n - 1) t
+'Counter.rest_eq' depends on axioms: [propext, Quot.sound]
+Counter.spaced {n : Nat} (hn : 2 ≤ n) (t : Nat) : Counter.pulse n t = true → Counter.rest n t = true
+'Counter.spaced' depends on axioms: [propext, Quot.sound]
+Counter.serial_eq {n : Nat} (hn : 2 ≤ n) (t : Nat) :
+  Counter.bit n t = (Counter.old n t ^^ Counter.cin n t) ∧ Counter.carry n t = (Counter.old n t && Counter.cin n t)
+'Counter.serial_eq' depends on axioms: [propext, Quot.sound]
+Counter.words {n : Nat} (hn : 2 ≤ n) (k : Nat) :
+  Counter.val (Counter.bits n fun j => Counter.bit n (n * k + j)) = (k + 1) % 2 ^ n
+'Counter.words' depends on axioms: [propext, Quot.sound]
+Counter.signals_repeat {n : Nat} (hn : 2 ≤ n) (t : Nat) :
+  Counter.pulse n (t + n * 2 ^ n) = Counter.pulse n t ∧
+    Counter.rest n (t + n * 2 ^ n) = Counter.rest n t ∧
+      Counter.old n (t + n * 2 ^ n) = Counter.old n t ∧ Counter.cin n (t + n * 2 ^ n) = Counter.cin n t
+'Counter.signals_repeat' depends on axioms: [propext, Quot.sound]
+Counter.plays {S : List Nat} (pos : ∀ (s : Nat), s ∈ S → 0 < s) : Counter.Rules S (Counter.loss S)
+'Counter.plays' depends on axioms: [propext, Quot.sound]
+Counter.unique {S : List Nat} (pos : ∀ (s : Nat), s ∈ S → 0 < s) {f g : Nat → Bool} (hf : Counter.Rules S f)
+  (hg : Counter.Rules S g) : f = g
+'Counter.unique' depends on axioms: [propext, Quot.sound]
+Counter.base_spec :
+  Counter.base.Nodup ∧ Counter.base.length = 33 ∧ 191 ∈ Counter.base ∧ ∀ (s : Nat), s ∈ Counter.base → 0 < s ∧ s ≤ 191
+'Counter.base_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.move_spec {n : Nat} (hn : 2 ≤ n) :
+  (Counter.moves n).Nodup ∧
+    (Counter.moves n).length = 34 ∧
+      Counter.extra n ∈ Counter.moves n ∧ ∀ (s : Nat), s ∈ Counter.moves n → 0 < s ∧ s ≤ Counter.extra n
+'Counter.move_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.positive {n : Nat} (hn : 2 ≤ n) (s : Nat) : s ∈ Counter.moves n → 0 < s
+'Counter.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.row_spec (p r x c : Bool) :
+  Counter.showRow p r x c Counter.startCol = p ∧
+    Counter.showRow p r x c Counter.echoCol = p ∧
+      Counter.showRow p r x c Counter.restCol = r ∧
+        Counter.showRow p r x c Counter.bitCol = (x ^^ c) ∧
+          Counter.showRow p r x c Counter.carryCol = (x && c) ∧
+            (∀ (i : Nat), i ∈ Counter.anchors → Counter.showRow p r x c i = true) ∧
+              ∀ (i : Nat), i ∈ List.range Counter.q → Counter.showRow p r x c i = true → Counter.live i = true
+'Counter.row_spec' does not depend on any axioms
+Counter.table (p r x y active upper : Bool) (sp : p = true → r = true)
+  (init : active = false → p = true ∧ r = true ∧ x = false ∧ y = false) (i : Nat) (hi : i < Counter.q) :
+  Counter.blocked p r x y active upper i = !Counter.showRow p r x (p || y) i
+'Counter.table' depends on axioms: [propext, Quot.sound]
+Counter.rigid (i : Nat) (hi : i < Counter.q)
+  (h : ∀ (a : Nat), a ∈ Counter.anchors → Counter.live ((i + a) % Counter.q) = true) : i = 0
+'Counter.rigid' depends on axioms: [propext, Quot.sound]
+Counter.at_col (n t i : Nat) (hi : i < Counter.q) : Counter.pattern n (Counter.q * t + i) = Counter.row n t i
+'Counter.at_col' depends on axioms: [propext, Quot.sound]
+Counter.fields {n : Nat} (hn : 2 ≤ n) (t : Nat) :
+  Counter.row n t Counter.startCol = Counter.pulse n t ∧
+    Counter.row n t Counter.echoCol = Counter.pulse n t ∧
+      Counter.row n t Counter.restCol = Counter.rest n t ∧
+        Counter.row n t Counter.bitCol = Counter.bit n t ∧
+          Counter.row n t Counter.carryCol = Counter.carry n t ∧
+            (∀ (i : Nat), i ∈ Counter.anchors → Counter.row n t i = true) ∧
+              ∀ (i : Nat), i < Counter.q → Counter.row n t i = true → Counter.live i = true
+'Counter.fields' depends on axioms: [propext, Quot.sound]
+Counter.land {n t d i j s : Nat} (hj : j < Counter.q) (eq : s + j = Counter.q * d + i) :
+  Counter.OptionLoss n (Counter.q * t + i) s ↔ Counter.readAt n t d j = true
+'Counter.land' depends on axioms: [propext, Quot.sound]
+Counter.prev_ok {n : Nat} (hn : 2 ≤ n) (t j : Nat) (hj : j < Counter.q) :
+  Counter.Bracket (fun u => Counter.prev u (decide (1 ≤ t)) (Counter.pulse n t) (Counter.lag (Counter.carry n) 1 t) j)
+    (Counter.readAt n t 1 j = true)
+'Counter.prev_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.far_ok {n : Nat} (hn : 2 ≤ n) (t d j port : Nat) (hj : j < Counter.q) (v : Bool)
+  (e : Counter.readAt n t d port = v) :
+  Counter.Bracket (fun u => Counter.distant u port v j) (Counter.readAt n t d j = true)
+'Counter.far_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.short_ok {n : Nat} (hn : 2 ≤ n) (t i : Nat) (hi : i < Counter.q) (s : Nat) (hs : s ∈ Counter.base) :
+  Counter.Bracket
+    (fun u =>
+      Counter.shortInput (Counter.pulse n t) (Counter.rest n t) (Counter.old n t) (Counter.lag (Counter.carry n) 1 t)
+        (decide (1 ≤ t)) u i s)
+    (Counter.OptionLoss n (Counter.q * t + i) s)
+'Counter.short_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.long_ok {n : Nat} (hn : 2 ≤ n) (t i : Nat) (hi : i < Counter.q) :
+  Counter.Bracket (fun u => Counter.longInput (Counter.rest n t) (Counter.old n t) u i)
+    (Counter.OptionLoss n (Counter.q * t + i) (Counter.extra n))
+'Counter.long_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.all_options {n : Nat} (hn : 2 ≤ n) (t i : Nat) (hi : i < Counter.q) :
+  Counter.Hit (Counter.moves n) (Counter.pattern n) (Counter.q * t + i) ↔ (!Counter.row n t i) = true
+'Counter.all_options' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.pattern_rules {n : Nat} (hn : 2 ≤ n) : Counter.Rules (Counter.moves n) (Counter.pattern n)
+'Counter.pattern_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.actual {n : Nat} (hn : 2 ≤ n) : Counter.loss (Counter.moves n) = Counter.pattern n
+'Counter.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.restrictTail {α β : Type} {f : Nat → α} {w p : Nat} (hw : 0 < w) (h : Counter.Tail f (w * p))
+  (read : (Nat → α) → β) : Counter.Tail (fun t => read fun i => f (w * t + i)) p
+'Counter.restrictTail' depends on axioms: [propext, Quot.sound]
+Counter.marker {f : Nat → Bool} {w d : Nat} (hw : 0 < w) (hm : ∀ (t : Nat), f t = true ↔ w ∣ t) (h : Counter.Tail f d) :
+  w ∣ d
+'Counter.marker' depends on axioms: [propext]
+Counter.wrap {f : Nat → Nat} {b p : Nat} (hb : 0 < b) (hv : ∀ (t : Nat), f t = (t + 1) % b) (h : Counter.Tail f p) :
+  b ∣ p
+'Counter.wrap' depends on axioms: [propext, Quot.sound]
+Counter.pure_period {n : Nat} (hn : 2 ≤ n) (i : Nat) : Counter.pattern n (i + Counter.period n) = Counter.pattern n i
+'Counter.pure_period' depends on axioms: [propext, Quot.sound]
+Counter.alignment {n d : Nat} (hn : 2 ≤ n) (h : Counter.Tail (Counter.pattern n) d) : Counter.q ∣ d
+'Counter.alignment' depends on axioms: [propext, Quot.sound]
+Counter.forced {n d : Nat} {f : Nat → Bool} (hn : 2 ≤ n) (hf : Counter.Rules (Counter.moves n) f)
+  (h : Counter.Tail f d) : Counter.period n ∣ d
+'Counter.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.exact_of_rules {n : Nat} {f : Nat → Bool} (hn : 2 ≤ n) (hf : Counter.Rules (Counter.moves n) f) :
+  Counter.Exact f (Counter.period n)
+'Counter.exact_of_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.outcome {n : Nat} (hn : 2 ≤ n) : Counter.Exact (Counter.loss (Counter.moves n)) (Counter.period n)
+'Counter.outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.least {α : Type} {f : Nat → α} {p : Nat} (he : Counter.Exact f p) :
+  Counter.Tail f p ∧ ∀ (d : Nat), 0 < d → Counter.Tail f d → p ≤ d
+'Counter.least' depends on axioms: [propext]
+Counter.exponential :
+  ∃ S,
+    S.Nodup ∧
+      S.length = 33 ∧
+        191 ∈ S ∧
+          (∀ (s : Nat), s ∈ S → 0 < s ∧ s ≤ 191) ∧
+            ∀ (n : Nat),
+              2 ≤ n →
+                have M := 192 * n - 120;
+                have L := M :: S;
+                have p := 192 * n * 2 ^ n;
+                L.Nodup ∧
+                  L.length = 34 ∧
+                    M ∈ L ∧
+                      (∀ (s : Nat), s ∈ L → 0 < s ∧ s ≤ M) ∧
+                        Counter.Rules L (Counter.loss L) ∧
+                          Counter.loss L 0 = true ∧
+                            0 < p ∧
+                              (∀ (i : Nat), Counter.loss L (i + p) = Counter.loss L i) ∧
+                                ∀ (d : Nat),
+                                  (∃ N, ∀ (i : Nat), N ≤ i → Counter.loss L (i + d) = Counter.loss L i) → p ∣ d
+'Counter.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.eventually_exceeds (C d n : Nat) (hn : 2 ^ (C + 13 * d + 4) ≤ n) : C * (192 * n - 120) ^ d < 2 ^ n
+'Counter.eventually_exceeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.growth (C d N : Nat) : ∃ n, 2 ≤ n ∧ N ≤ 192 * n - 120 ∧ C * (192 * n - 120) ^ d < 192 * n * 2 ^ n
+'Counter.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.rate {n : Nat} (hn : 2 ≤ n) :
+  have M := Counter.extra n;
+  Counter.period n = (M + 120) * 2 ^ ((M + 120) / 192) ∧ 2 ^ M ≤ Counter.period n ^ 192 ∧ Counter.period n ≤ 2 ^ M
+'Counter.rate' depends on axioms: [propext, Quot.sound]
+Counter.conjecture_one (N : Nat) :
+  ∃ S M p,
+    N ≤ M ∧
+      S.Nodup ∧
+        S.length = 34 ∧
+          M ∈ S ∧
+            (∀ (s : Nat), s ∈ S → 0 < s ∧ s ≤ M) ∧
+              Counter.Rules S (Counter.loss S) ∧ Counter.Exact (Counter.loss S) p ∧ 2 ^ M ≤ p ^ 192 ∧ p ≤ 2 ^ M
+'Counter.conjecture_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.no_polynomial (C d N : Nat) :
+  ∃ n,
+    2 ≤ n ∧
+      N ≤ Counter.extra n ∧
+        (Counter.moves n).Nodup ∧
+          (Counter.moves n).length = 34 ∧
+            Counter.extra n ∈ Counter.moves n ∧
+              (∀ (s : Nat), s ∈ Counter.moves n → 0 < s ∧ s ≤ Counter.extra n) ∧
+                Counter.Exact (Counter.loss (Counter.moves n)) (Counter.period n) ∧
+                  ∀ (p : Nat), 0 < p → Counter.Tail (Counter.loss (Counter.moves n)) p → C * Counter.extra n ^ d < p
+'Counter.no_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.examples :
+  (Counter.extra 2 = 264 ∧ Counter.Exact (Counter.loss (Counter.moves 2)) 1536) ∧
+    Counter.extra 10 = 1800 ∧ Counter.Exact (Counter.loss (Counter.moves 10)) 1966080
+'Counter.examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.sg_exists (S : List Nat) (hp : ∀ (s : Nat), s ∈ S → 0 < s) :
+  ∃ g, PureGame.IsSG (fun s => s ∈ S) g ∧ ∃ p, PureGame.Least g p
+'Counter.sg_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.sg_rules {S : List Nat} {g : Nat → Nat} (hg : PureGame.IsSG (fun s => s ∈ S) g) :
+  Counter.Rules S fun i => decide (g i = 0)
+'Counter.sg_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.sg_divides {n : Nat} {g : Nat → Nat} {d : Nat} (hn : 2 ≤ n) (hg : PureGame.IsSG (Counter.source n) g)
+  (ht : PureGame.Tail g d) : Counter.period n ∣ d
+'Counter.sg_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.original_sg {n : Nat} (hn : 2 ≤ n) :
+  ∃ g p, PureGame.IsSG (Counter.source n) g ∧ PureGame.Least g p ∧ Counter.period n ∣ p ∧ Counter.period n ≤ p
+'Counter.original_sg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.joint_growth (C d N : Nat) :
+  ∃ n,
+    2 ≤ n ∧
+      N ≤ Counter.extra n ∧
+        (Counter.moves n).Nodup ∧
+          (Counter.moves n).length = 34 ∧
+            Counter.extra n ∈ Counter.moves n ∧
+              (∀ (s : Nat), s ∈ Counter.moves n → 0 < s ∧ s ≤ Counter.extra n) ∧
+                Counter.Exact (Counter.loss (Counter.moves n)) (Counter.period n) ∧
+                  C * Counter.extra n ^ d < Counter.period n ∧
+                    ∃ g p, PureGame.IsSG (Counter.source n) g ∧ PureGame.Least g p ∧ C * Counter.extra n ^ d < p
+'Counter.joint_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.Inverse.bits_eq (i : Nat) (hi : i < 2100) : Counter.Inverse.bitmap.testBit i = Counter.loss (Counter.moves 2) i
+'Counter.Inverse.bits_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.Inverse.bits_ok (i : Nat) :
+  Counter.Inverse.bitmap.testBit i = true → i < 2100 ∧ Counter.loss (Counter.moves 2) i = true
+'Counter.Inverse.bits_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.Inverse.diff_ok (is : List Nat) (s : Nat) :
+  (Counter.Inverse.diff is).testBit s = true ↔ ∃ i, i ∈ is ∧ Counter.Inverse.bitmap.testBit (i + s) = true
+'Counter.Inverse.diff_ok' depends on axioms: [propext, Quot.sound]
+Counter.Inverse.demands (i : Nat) :
+  i ∈ Counter.Inverse.rows →
+    i < 2100 ∧
+      Counter.Inverse.bitmap.testBit i = false ∧
+        ∀ (k : Nat),
+          k ∈ List.range (i + 1) →
+            Counter.Inverse.bitmap.testBit k = true →
+              Counter.Inverse.bad.testBit (i - k) = true ∨ i - k ∈ Counter.Inverse.options i
+'Counter.Inverse.demands' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.Inverse.necessary {S : List Nat} {f : Nat → Bool} (rules : Counter.Rules S f)
+  (eq : ∀ (i : Nat), i < 2100 → f i = Counter.loss (Counter.moves 2) i) (i : Nat) :
+  i ∈ Counter.Inverse.rows → Counter.Inverse.Hits S i
+'Counter.Inverse.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.Inverse.pack {S xs : List Nat}
+  (sep : List.Pairwise (fun i j => ∀ (s : Nat), s ∈ Counter.Inverse.options i → ¬s ∈ Counter.Inverse.options j) xs)
+  (hits : ∀ (i : Nat), i ∈ xs → Counter.Inverse.Hits S i) : xs.length ≤ S.length
+'Counter.Inverse.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.Inverse.sound (k : Nat) (used S : List Nat) (cert : Counter.Inverse.check k used = true)
+  (hits : ∀ (i : Nat), Counter.Inverse.freshRow used i = true → Counter.Inverse.Hits S i) : k ≤ S.length
+'Counter.Inverse.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.Inverse.verified : Counter.Inverse.check 34 [] = true
+'Counter.Inverse.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.Inverse.lower {S : List Nat} {f : Nat → Bool} (rules : Counter.Rules S f)
+  (eq : ∀ (i : Nat), i < 2100 → f i = Counter.loss (Counter.moves 2) i) : 34 ≤ S.length
+'Counter.Inverse.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.Inverse.minimum :
+  (Counter.moves 2).Nodup ∧
+    (Counter.moves 2).length = 34 ∧
+      (∀ (s : Nat), s ∈ Counter.moves 2 → 0 < s) ∧
+        ∀ (S : List Nat),
+          S.Nodup →
+            (∀ (s : Nat), s ∈ S → 0 < s) →
+              (∀ (i : Nat), i < 2100 → Counter.loss S i = Counter.loss (Counter.moves 2) i) → 34 ≤ S.length
+'Counter.Inverse.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.gap (i : Nat) (hi : i < Counter.q) (e : Counter.live i = true) : Counter.live ((i + 1) % Counter.q) = false
+'Counter.gap' depends on axioms: [propext, Quot.sound]
+Counter.padded_spec (k : Nat) :
+  (Counter.padded k).Nodup ∧
+    (Counter.padded k).length = 33 + k ∧ ∀ (s : Nat), s ∈ Counter.padded k → 0 < s ∧ s < Counter.q * (k + 1)
+'Counter.padded_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.unchanged {n : Nat} (hn : 2 ≤ n) (k : Nat) :
+  Counter.Rules (Counter.extra n :: Counter.padded k) (Counter.pattern n)
+'Counter.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counter.all_sizes (m : Nat) (hm : 34 ≤ m) :
+  ∃ S,
+    S.Nodup ∧
+      S.length + 1 = m ∧
+        ∀ (n : Nat),
+          m - 32 ≤ n →
+            have M := 192 * n - 120;
+            have L := M :: S;
+            L.Nodup ∧
+              L.length = m ∧
+                M ∈ L ∧
+                  (∀ (s : Nat), s ∈ L → 0 < s ∧ s ≤ M) ∧
+                    Counter.Rules L (Counter.loss L) ∧
+                      Counter.loss L = Counter.loss (Counter.moves n) ∧ Counter.Exact (Counter.loss L) (192 * n * 2 ^ n)
+'Counter.all_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+Checked 61 public theorem reports. Union: Classical.choice, Quot.sound, propext
+$ leanchecker --fresh -v Counter.Extension
+replaying Counter.Extension with --fresh
+exit 0
+PASS | 14 modules + Audit.lean + fresh kernel replay

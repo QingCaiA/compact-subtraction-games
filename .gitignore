@@ -1,0 +1,10 @@
+*.olean
+*.olean.*
+*.ilean
+*.trace
+.lake/
+.build/
+.build-*/
+*.ir
+*.c
+*.o
