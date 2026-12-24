@@ -1,5 +1,7 @@
 # Prior work and the limits of the claims
 
+**Literature update · 24 December 2026.** [Yanbang Liang, version 3](https://doi.org/10.5281/zenodo.24786705), reports log₂(period)/maximum move tending to 1/3 for a 670-move construction. The corresponding limit here is 1/192. The features of this construction are 34 moves, 33 fixed, and an exact least period starting at heap zero. The rate comparison in the original review concerns only the formulas listed there.
+
 Review completed on 12 December 2026. The comparisons below distinguish the historical questions, the mathematical statements, the mechanisms and the scope of machine checking. A dated source can establish a public precedent without establishing priority everywhere.
 
 ## Three questions with different dates
