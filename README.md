@@ -1,10 +1,8 @@
-# Pure exponential periods with 34 subtractions
+# Exponential outcome periods with 34 subtraction moves
 
-**Literature update · 24 December 2026.** [Yanbang Liang, version 3](https://doi.org/10.5281/zenodo.24786705), reports log₂(period)/maximum move tending to 1/3 for a 670-move construction. The corresponding limit here is 1/192. The features of this construction are 34 moves, 33 fixed, and an exact least period starting at heap zero. The rate comparison in the original review concerns only the formulas listed there.
+In this family of normal-play subtraction games, 33 moves stay fixed and the largest move varies. The least win/loss period grows exponentially in that move and starts at heap zero. For $n=2$, matching the first 2,100 outcomes requires **at least 34 moves**, even when replacement moves have no size limit.
 
 [中文摘要](CHINESE.md) · [Proof and theorem map](PROOF.md) · [Prior work](PRIORITY.md) · [Lean transcript](verification.txt)
-
-A fixed list of **33 moves** and a single varying move produce an exponential least outcome period starting at heap zero. For one member there is also a matching inverse result. **No other move set with fewer than 34 elements reproduces even its first 2,100 outcomes.**
 
 ## The family
 
@@ -29,7 +27,9 @@ It holds from the first heap. Every eventual period, after discarding any finite
 
 Both rows are [Lean specializations](Counter/Bounds.lean#L49). For $n=2$, [`Inverse.minimum`](Counter/Inverse.lean#L107) permits **any** finite set of distinct positive replacement moves, with no upper bound on their sizes. Agreement at heaps $0,\ldots,2099$ forces at least 34 moves. Matching the period length alone imposes no such requirement in this theorem.
 
-## What this changes
+## Comparison with other constructions
+
+**Literature update · 24 December 2026.** [Yanbang Liang, version 3](https://doi.org/10.5281/zenodo.24786705) reports log₂(period)/maximum move tending to 1/3 for a 670-move construction. The corresponding limit here is 1/192. The rate comparison in the original review concerns only the formulas listed there.
 
 | Construction | Fixed + varying | Least outcome period | Certified starting point |
 |---|---:|---:|---:|
